@@ -1,0 +1,12 @@
+services:
+  ecommerce:
+    build: .
+    ports:
+      - "8080:8080"
+    volumes:
+      - ecommerce-data:/app/data
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+
+volumes:
+  ecommerce-data:
