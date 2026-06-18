@@ -18,6 +18,6 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
             "LOWER(p.name) LIKE LOWER(CONCAT('%', :query, '%')) OR " +
             "LOWER(p.sku) LIKE LOWER(CONCAT('%', :query, '%')) OR " +
             "LOWER(COALESCE(p.description, '')) LIKE LOWER(CONCAT('%', :query, '%')) OR " +
-            "LOWER(CAST(p.category AS string)) LIKE LOWER(CONCAT('%', :query, '%'))")
+            "LOWER(p.category) LIKE LOWER(CONCAT('%', :query, '%'))")
     List<Product> search(@Param("query") String query);
 }

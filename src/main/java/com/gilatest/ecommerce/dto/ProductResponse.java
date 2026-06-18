@@ -1,7 +1,5 @@
 package com.gilatest.ecommerce.dto;
 
-import com.gilatest.ecommerce.model.Category;
-
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
@@ -11,7 +9,7 @@ public class ProductResponse {
     private String name;
     private String sku;
     private String description;
-    private Category category;
+    private String category;
     private BigDecimal price;
     private Integer stock;
     private BigDecimal weightKg;
@@ -50,11 +48,11 @@ public class ProductResponse {
         this.description = description;
     }
 
-    public Category getCategory() {
+    public String getCategory() {
         return category;
     }
 
-    public void setCategory(Category category) {
+    public void setCategory(String category) {
         this.category = category;
     }
 

@@ -1,6 +1,5 @@
 package com.gilatest.ecommerce.dto;
 
-import com.gilatest.ecommerce.model.Category;
 import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
@@ -8,7 +7,6 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
 import java.math.BigDecimal;
-import java.time.LocalDateTime;
 
 public class ProductRequest {
 
@@ -23,8 +21,9 @@ public class ProductRequest {
     @Size(max = 2000)
     private String description;
 
-    @NotNull
-    private Category category;
+    @NotBlank
+    @Size(max = 100)
+    private String category;
 
     @NotNull
     @DecimalMin(value = "0.0", inclusive = false)
@@ -61,11 +60,11 @@ public class ProductRequest {
         this.description = description;
     }
 
-    public Category getCategory() {
+    public String getCategory() {
         return category;
     }
 
-    public void setCategory(Category category) {
+    public void setCategory(String category) {
         this.category = category;
     }
 

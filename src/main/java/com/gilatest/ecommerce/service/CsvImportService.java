@@ -2,9 +2,9 @@ package com.gilatest.ecommerce.service;
 
 import com.gilatest.ecommerce.dto.CsvImportResult;
 import com.gilatest.ecommerce.exception.BusinessException;
-import com.gilatest.ecommerce.model.Category;
 import com.gilatest.ecommerce.model.Product;
 import com.gilatest.ecommerce.repository.ProductRepository;
+import com.gilatest.ecommerce.util.ProductCsvParser;
 import com.opencsv.CSVReader;
 import com.opencsv.exceptions.CsvException;
 import org.springframework.stereotype.Service;
@@ -13,7 +13,6 @@ import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
 import java.io.InputStreamReader;
-import java.math.BigDecimal;
 import java.nio.charset.StandardCharsets;
 import java.time.LocalDateTime;
 import java.util.Arrays;
@@ -107,10 +106,10 @@ public class CsvImportService {
         product.setName(requiredValue(row, headerIndex, "name"));
         product.setSku(requiredValue(row, headerIndex, "sku"));
         product.setDescription(optionalValue(row, headerIndex, "description"));
-        product.setCategory(parseCategory(requiredValue(row, headerIndex, "category")));
-        product.setPrice(parseDecimal(requiredValue(row, headerIndex, "price"), "price"));
-        product.setStock(parseInteger(requiredValue(row, headerIndex, "stock"), "stock"));
-        product.setWeightKg(parseOptionalDecimal(optionalValue(row, headerIndex, "weight_kg"), "weight_kg"));
+        product.setCategory(ProductCsvParser.parseCategory(requiredValue(row, headerIndex, "category")));
+        product.setPrice(ProductCsvParser.parsePrice(requiredValue(row, headerIndex, "price"), "price"));
+        product.setStock(ProductCsvParser.parseStock(requiredValue(row, headerIndex, "stock"), "stock"));
+        product.setWeightKg(ProductCsvParser.parseOptionalDecimal(optionalValue(row, headerIndex, "weight_kg"), "weight_kg"));
         return product;
     }
 
@@ -137,38 +136,6 @@ public class CsvImportService {
             return null;
         }
         return row[index];
-    }
-
-    private Category parseCategory(String value) {
-        try {
-            return Category.valueOf(value.trim().toUpperCase(Locale.ROOT));
-        } catch (IllegalArgumentException ex) {
-            throw new BusinessException("Invalid category: " + value + ". Allowed: "
-                    + Arrays.toString(Category.values()));
-        }
-    }
-
-    private BigDecimal parseDecimal(String value, String field) {
-        try {
-            return new BigDecimal(value.trim());
-        } catch (NumberFormatException ex) {
-            throw new BusinessException("Invalid decimal for " + field + ": " + value);
-        }
-    }
-
-    private BigDecimal parseOptionalDecimal(String value, String field) {
-        if (value == null || value.isBlank()) {
-            return null;
-        }
-        return parseDecimal(value, field);
-    }
-
-    private Integer parseInteger(String value, String field) {
-        try {
-            return Integer.parseInt(value.trim());
-        } catch (NumberFormatException ex) {
-            throw new BusinessException("Invalid integer for " + field + ": " + value);
-        }
     }
 
     private boolean isBlankRow(String[] row) {

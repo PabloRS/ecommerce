@@ -1,9 +1,5 @@
 const API_BASE = '/api';
 
-const CATEGORIES = [
-    'ELECTRONICS', 'CLOTHING', 'HOME', 'SPORTS', 'BOOKS', 'FOOD', 'OTHER'
-];
-
 const state = {
     products: [],
     cart: [],
@@ -73,12 +69,6 @@ async function apiRequest(path, options = {}) {
     }
 
     return response.json();
-}
-
-function populateCategories() {
-    elements.category.innerHTML = CATEGORIES
-        .map(category => `<option value="${category}">${category}</option>`)
-        .join('');
 }
 
 function switchTab(tabName) {
@@ -398,7 +388,6 @@ function bindEvents() {
 }
 
 async function init() {
-    populateCategories();
     bindEvents();
     await loadProducts();
 }
