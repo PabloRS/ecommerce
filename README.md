@@ -81,8 +81,22 @@ Orders are persisted with a generated payment reference and `APPROVED` status. S
 ## Run Locally
 
 ### Prerequisites
-- Java 17 (set `JAVA_HOME` to JDK 17 if multiple Java versions are installed)
+- Java 17
 - Maven 3.9+ (or use included Maven Wrapper)
+
+**Windows with multiple Java versions:** IntelliJ may run the app with JDK 17, but `mvn` in a terminal may still use Java 8. Use one of these:
+
+```bat
+mvnj17.cmd clean install
+mvnj17.cmd test
+```
+
+Or set `JAVA_HOME` before every Maven command:
+
+```bat
+set JAVA_HOME=C:\Program Files\Java\jdk-17.0.18
+mvn clean install
+```
 
 ### Option 1: Maven Wrapper
 

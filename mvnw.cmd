@@ -27,6 +27,9 @@
 @REM   MVNW_VERBOSE - true: enable verbose log; others: silence the output
 @REM ----------------------------------------------------------------------------
 
+@REM Spring Boot 3 requires Java 17+. Use JDK 17 when JAVA_HOME is missing or points to Java 8.
+call :ensure_java17
+
 @IF "%__MVNW_ARG0_NAME__%"=="" (SET __MVNW_ARG0_NAME__=%~nx0)
 @SET __MVNW_CMD__=
 @SET __MVNW_ERROR__=
@@ -43,6 +46,21 @@
 @IF NOT "%__MVNW_CMD__%"=="" ("%__MVNW_CMD__%" %*)
 @echo Cannot start maven from wrapper >&2 && exit /b 1
 @GOTO :EOF
+
+:ensure_java17
+set "_USE_JDK17="
+if not defined JAVA_HOME set "_USE_JDK17=1"
+if not defined _USE_JDK17 if exist "%JAVA_HOME%\bin\javac.exe" (
+  "%JAVA_HOME%\bin\javac.exe" -version 2>&1 | findstr /R /C:"1\.8" >NUL && set "_USE_JDK17=1"
+)
+if defined _USE_JDK17 (
+  for /d %%J in ("C:\Program Files\Java\jdk-17*") do set "JAVA_HOME=%%J"
+  if not defined JAVA_HOME if exist "C:\Program Files\Java\jdk-17" set "JAVA_HOME=C:\Program Files\Java\jdk-17"
+  for /d %%J in ("C:\Program Files\Eclipse Adoptium\jdk-17*") do if not defined JAVA_HOME set "JAVA_HOME=%%J"
+)
+set "_USE_JDK17="
+exit /b 0
+
 : end batch / begin powershell #>
 
 $ErrorActionPreference = "Stop"
